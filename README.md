@@ -3,22 +3,31 @@
 All Python files forming USILang and previous tests are in the main folder. Sample USILang code is in the examples folder.
 
 ## To run a USILang file:
+```
 python run_event.py <filename>
+```
 
 ### Examples:
+```
 python run_event.py examples/event.txt
 python run_event.py examples/event_five.txt
+```
 
 #### Expected results
 event.txt:
+```
 groups = 3
 attendees = 15
+```
 
 event_five.txt:
+```
 groups = 5
 attendees = 23
+```
 
 ##PA Checks:
+```
 PA				Command
 1 Grammar			python validate_bnf.py usilang.bnf
 2 Lexer				python test_lexer.py
@@ -30,6 +39,7 @@ PA				Command
 8 Dispatch			python test_dispatcher.py
 9 Heap				python test_gc.py
 10 Channels			python test_channels.py
+```
 
 ## Extension
 The modulo operator % has been added to USILang.
@@ -51,6 +61,7 @@ an operator. In parameters.py, a % b was added to the evaluate function to calcu
 ### Extension Tests:
 python run_event.py examples/modulus.txt
 
+```
 Source code				Expected value
 let a = 10;				# 10
 let b = 3;				# 3
@@ -58,6 +69,7 @@ let mod = a % b;			# 1
 let mod_add = 5 + 4 % 2;		# 5
 let mod_mult = 4 * 3 % 10;		# 2
 let mod_mult_paren = 4 * (3 % 10);	# 12 
+```
 
 #### Results
 a = 10
@@ -68,10 +80,14 @@ mod_mult = 2
 mod_mult_paren = 12
 
 ### Syntax test for the modulo operator:
+```
 python test_extended_parser.py
+```
 
 ## Negative cases
+```
 python test_negative_cases.py
+```
 
 These tests show rejection of invalid tokens, malformed grammar, undeclared names, duplicate declarations, and, for the modulus extension, division
 by zero and a missing modulus (a % instead of a % b).
@@ -86,15 +102,20 @@ examples/bad_modulus.txt failed with parser.ParseError: Missing argument on Line
 
 ## Timing
 To time code execution:
+```
 python run_event.py <filename> --timed
+```
 
 Example:
+```
 python run_event.py examples/time_test.txt --timed
+```
 
 #### Results
 The input is in time_test.txt, which consists of 104 assignments with various mathematical statements as the values, some involving
 numbers and others involving variables. The output is below.
 
+```
 Total tokenization time: 0.9343000128865242 ms.
 Total parse time: 0.4261997528374195 ms.
 Total check time: 0.11229980736970901 ms.
@@ -204,17 +225,20 @@ wwww = 131.93684656084028
 xxxx = 67.93684656084028
 yyyy = 20.93684656084028
 zzzz = 62.81053968252084
+```
 
 ## Load testing
 PA9 (gc_heap.py) and PA10 (channels.py) can be tested with:
+```
 python run_event.py --pa
-
+```
 
 ### Heap test
 The heap test for PA9 allocates 1000 nodes and then releases them. It then uses the code from test_gc to allocate two
 cyclical references and checks that the live count remains 2.
 
 #### Results for heap testing
+```
 Testing PA 9 - GCHeap...
 Heap stress test: 1000 expected before and 0 after
 Peak live count: 1000
@@ -222,6 +246,7 @@ Live count after release: 0
 Cyclical references: 2 expected
 Peak live count: 2
 Live count after release: 2
+```
 
 For the first test, all the nodes are separately allocated and properly released, giving the expected counts of 1000 and 0.
 In the second test, both nodes refer to each other so this forms a cycle. Even if no other objects refer to them, the count
@@ -235,6 +260,7 @@ an argument. The default is 1, which leaves the previous test cases from PA10 un
 a channel capacity of 1, 5, and 10.
 
 #### Results for channel testing
+```
 Testing PA 10 - Channels...
   [PASS] every one of 100000 values delivered exactly once
   [PASS] no handle was delivered twice
@@ -257,6 +283,7 @@ Channel capacity: 10
 Message count: 100000
 Elapsed time: 0.8799586999230087 s
 Throughput: 113641.69705777035 messages per second
+```
 
 #### Bottleneck
 The largest bottleneck is with a channel capacity of 1, taking over 6 seconds to run. This is because the producer must wait on the consumer
