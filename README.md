@@ -97,12 +97,14 @@ These tests show rejection of invalid tokens, malformed grammar, undeclared name
 by zero and a missing modulus (a % instead of a % b).
 
 #### Results
+```
 examples/bad_token.txt failed with lexer.LexError: Unexpected char '@' at line 1 in tokenize in lexer.py
 examples/bad_syntax.txt failed with parser.ParseError: Missing argument on Line 1. in parse_factor in parser.py
 examples/bad_name.txt failed with symtable.SemanticError: Variable 'group' is undefined. in resolve in symtable.py
 examples/duplicate.txt failed with symtable.SemanticError: Duplicate declaration 'groups' at line 2, previously declared at line 1. in define in symtable.py
 examples/zero_modulus.txt failed with builtins.ZeroDivisionError: integer division or modulo by zero in <lambda> in parameters.py
 examples/bad_modulus.txt failed with parser.ParseError: Missing argument on Line 1. in parse_factor in parser.py
+```
 
 ## Timing
 To time code execution:
