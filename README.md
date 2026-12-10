@@ -59,7 +59,9 @@ added to the types in parse_term, alongside STAR and SLASH. Like those, % is a B
 an operator. In parameters.py, a % b was added to the evaluate function to calculate and return the result. 
 
 ### Extension Tests:
+```
 python run_event.py examples/modulus.txt
+```
 
 ```
 Source code				Expected value
@@ -72,12 +74,14 @@ let mod_mult_paren = 4 * (3 % 10);	# 12
 ```
 
 #### Results
+```
 a = 10
 b = 3
 mod = 1
 mod_add = 5
 mod_mult = 2
 mod_mult_paren = 12
+```
 
 ### Syntax test for the modulo operator:
 ```
