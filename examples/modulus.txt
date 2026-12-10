@@ -1,0 +1,6 @@
+let a = 10;
+let b = 3;
+let mod = a % b;
+let mod_add = 5 + 4 % 2;
+let mod_mult = 4 * 3 % 10;
+let mod_mult_paren = 4 * (3 % 10);
